@@ -3,7 +3,7 @@ import { createTRPCRouter, premiumProcedure, protectedProcedure } from "@/trpc/i
 import z from "zod";
 import { PAGINATION } from "@/config/constants";
 import { CredentialType } from "@/generated/prisma";
-import { encrypt } from "@/lib/encryption";
+import { encrypt, decrypt } from "@/lib/encryption";
 
 export const credentialsRouter = createTRPCRouter({
   create: premiumProcedure
@@ -26,7 +26,7 @@ export const credentialsRouter = createTRPCRouter({
           value: await encrypt(value),
         },
       });
-  }),
+    }),
   remove: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(({ ctx, input }) => {
@@ -40,8 +40,8 @@ export const credentialsRouter = createTRPCRouter({
     }),
   update: protectedProcedure
     .input(
-      z.object({ 
-        id: z.string(), 
+      z.object({
+        id: z.string(),
         name: z.string().min(1, "Name is required"),
         type: z.nativeEnum(CredentialType),
         value: z.string().min(1, "Value is required"),
@@ -62,11 +62,19 @@ export const credentialsRouter = createTRPCRouter({
     }),
   getOne: protectedProcedure
     .input(z.object({ id: z.string() }))
-    .query(({ ctx, input }) => {
+    .query(async ({ ctx, input }) => {
       if (!ctx.auth) throw new Error("Unauthorized: No auth context");
-      return prisma.credential.findUniqueOrThrow({
+      const credential = await prisma.credential.findUniqueOrThrow({
         where: { id: input.id, userId: ctx.auth.user.id },
       });
+
+      // Decrypt the value so the edit form can read it
+      const decryptedValue = await decrypt(credential.value);
+
+      return {
+        ...credential,
+        value: decryptedValue,
+      };
     }),
   getMany: protectedProcedure
     .input(
@@ -88,7 +96,7 @@ export const credentialsRouter = createTRPCRouter({
         prisma.credential.findMany({
           skip: (page - 1) * pageSize,
           take: pageSize,
-          where: { 
+          where: {
             userId: ctx.auth.user.id,
             name: {
               contains: search,

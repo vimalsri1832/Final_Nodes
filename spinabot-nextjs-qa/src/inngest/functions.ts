@@ -16,6 +16,7 @@ import { slackChannel } from "./channels/slack";
 import { webhookTriggerChannel } from "./channels/webhook-trigger";
 import { waitChannel } from "./channels/wait";
 import { notionChannel } from "./channels/notion";
+import { shopifyChannel } from "./channels/shopify";
 
 
 export const executeWorkflow = inngest.createFunction(
@@ -48,6 +49,7 @@ export const executeWorkflow = inngest.createFunction(
       slackChannel(),
       waitChannel(),
       notionChannel(),
+      shopifyChannel(),
     ],
   },
   async ({ event, step, publish }) => {

@@ -16,6 +16,7 @@ import { webhookTriggerExecutor } from "@/features/triggers/components/webhook-t
 import { waitExecutor } from "@/features/executions/components/wait/executor";
 import { notionExecutor } from "../components/notion/executor";
 import { hubspotExecutor } from "../components/hubspot/executor";
+import { shopifyExecutor } from "../components/shopify/executor";
 import { agentRegistry } from "@/features/executions/components/agent/agent-registry";
 
 // Placeholder executor for not-yet-implemented node types
@@ -45,14 +46,14 @@ export const executorRegistry: Record<NodeType, NodeExecutor<any>> = {
   [NodeType.WEBHOOK_TRIGGER]: webhookTriggerExecutor,
   [NodeType.WAIT]: waitExecutor,
   [NodeType.NOTION]: notionExecutor,
-
+  [NodeType.SHOPIFY] : shopifyExecutor,
   [NodeType.HUBSPOT]: hubspotExecutor as NodeExecutor,
   [NodeType.MCP_CLIENT]: notImplementedExecutor,
   [NodeType.MCP_CLIENT_TOOL]: notImplementedExecutor,
   [NodeType.SALESFORCE]: notImplementedExecutor,
   [NodeType.FIRECRAWL]: notImplementedExecutor,
   [NodeType.QUICKBOOKS]: notImplementedExecutor,
-  [NodeType.SHOPIFY]: notImplementedExecutor,
+  
   [NodeType.MS_TEAMS]: notImplementedExecutor,
   [NodeType.GOOGLE_DRIVE]: notImplementedExecutor,
   [NodeType.CALENDLY]: notImplementedExecutor,

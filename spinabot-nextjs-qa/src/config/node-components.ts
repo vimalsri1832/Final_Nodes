@@ -18,6 +18,7 @@ import { WaitNode } from "@/features/executions/components/wait/node";
 import { AgentNode } from "@/features/executions/components/agent/agent-node";
 import { NotionNode } from "@/features/executions/components/notion/node";
 import { HubSpotNode } from "@/features/executions/components/hubspot/node";
+import { ShopifyNode } from "@/features/executions/components/shopify/node";
 
 
 
@@ -39,7 +40,7 @@ export const nodeComponents = {
     [NodeType.AGENT]: AgentNode,
     [NodeType.NOTION]: NotionNode,
     [NodeType.HUBSPOT]: HubSpotNode,
-
+    [NodeType.SHOPIFY]: ShopifyNode,
 } as const satisfies NodeTypes;
 
 export type RegisteredNodeType = keyof typeof nodeComponents;

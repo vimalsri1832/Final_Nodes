@@ -150,6 +150,12 @@ const executionNodes: NodeTypeOption[] = [
   description: "Manage contacts, companies, deals, and tickets in HubSpot CRM",
   icon: "/logos/hubspot.svg",
 },
+{
+  type: NodeType.SHOPIFY,
+  label: "Shopify",
+  description: "Manage contacts, companies, deals, and tickets in HubSpot CRM",
+  icon: "/logos/shopify.svg",
+},
 ];
 
 // Dummy lead agents for non-dev mode
